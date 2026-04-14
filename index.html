@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Truck Booking</title>
+<style>
+body {
+    font-family: Arial;
+    background: #f2f2f2;
+    padding: 15px;
+}
+.container {
+    max-width: 420px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h2 {
+    text-align: center;
+}
+label {
+    font-weight: bold;
+}
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0 12px 0;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+button {
+    width: 100%;
+    padding: 14px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+}
+button:hover {
+    background: #1ebe5d;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Truck Booking</h2>
+
+<label>Your Name</label>
+<input type="text" id="name" placeholder="Enter your name">
+
+<label>Search Pickup/Drop-off</label>
+<input type="text" id="search" placeholder="🔍 Type to search locations..." onkeyup="filterLocations()">
+
+<label>Pickup Location</label>
+<select id="pickup"></select>
+
+<label>Drop-off Location</label>
+<select id="dropoff"></select>
+
+<label>Select Pickup Date</label>
+<input type="date" id="date">
+
+<label>Select Truck Type</label>
+<select id="truck">
+<option value="">Select Truck Type</option>
+<option>Mini Truck</option>
+<option>Medium Truck</option>
+<option>Heavy Truck</option>
+</select>
+
+<button onclick="sendToWhatsApp()">Book via WhatsApp</button>
+</div>
+
+<script>
+let locations = [
+"Lagos - Agege","Lagos - Ajeromi-Ifelodun","Lagos - Alimosho","Lagos - Amuwo-Odofin",
+"Lagos - Apapa","Lagos - Badagry","Lagos - Epe","Lagos - Eti-Osa",
+"Lagos - Ibeju-Lekki","Lagos - Ifako-Ijaiye","Lagos - Ikeja","Lagos - Ikorodu",
+"Lagos - Kosofe","Lagos - Lagos Island","Lagos - Lagos Mainland","Lagos - Mushin",
+"Lagos - Ojo","Lagos - Oshodi-Isolo","Lagos - Shomolu","Lagos - Surulere",
+"Ogun - Abeokuta North","Ogun - Abeokuta South","Ogun - Ado-Odo/Ota",
+"Ogun - Egbado North (Yewa North)","Ogun - Egbado South (Yewa South)",
+"Ogun - Ewekoro","Ogun - Ifo","Ogun - Ijebu East","Ogun - Ijebu North",
+"Ogun - Ijebu North East","Ogun - Ijebu Ode","Ogun - Ikenne",
+"Ogun - Imeko Afon","Ogun - Ipokia","Ogun - Obafemi Owode",
+"Ogun - Odeda","Ogun - Odogbolu","Ogun - Ogun Waterside",
+"Ogun - Remo North","Ogun - Sagamu"
+];
+
+let pickup = document.getElementById("pickup");
+let dropoff = document.getElementById("dropoff");
+
+function loadLocations(list) {
+    pickup.innerHTML = "<option value=''>Select Pickup</option>";
+    dropoff.innerHTML = "<option value=''>Select Drop-off</option>";
+    list.forEach(loc => {
+        pickup.add(new Option(loc, loc));
+        dropoff.add(new Option(loc, loc));
+    });
+}
+loadLocations(locations);
+
+function filterLocations() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let filtered = locations.filter(loc => loc.toLowerCase().includes(input));
+    loadLocations(filtered);
+}
+
+function sendToWhatsApp() {
+    let name = document.getElementById("name").value;
+    let pickupVal = document.getElementById("pickup").value;
+    let dropoffVal = document.getElementById("dropoff").value;
+    let date = document.getElementById("date").value;
+    let truck = document.getElementById("truck").value;
+
+    if (!name || !pickupVal || !dropoffVal || !date || !truck) {
+        alert("Please fill all fields!");
+        return;
+    }
+
+    let message = `TRUCK BOOKING
+Name: ${name}
+Pickup: ${pickupVal}
+Drop-off: ${dropoffVal}
+Date: ${date}
+Truck: ${truck}`;
+
+    let phoneNumber = "2347014330940"; // replace with your number
+    let url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+    window.location.href = url;
+}
+</script>
+
+</body>
+</html>
